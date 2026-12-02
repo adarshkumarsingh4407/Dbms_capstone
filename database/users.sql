@@ -1,4 +1,4 @@
--- Login ke liye table (admin / doctor / patient)
+-- Login table for admin / doctor / patient
 USE healthcare_db;
 
 CREATE TABLE IF NOT EXISTS app_user (

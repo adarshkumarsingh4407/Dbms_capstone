@@ -14,7 +14,6 @@ async function api(path, method, body){
   return data;
 }
 
-// Page kholte hi role check: galat role wale ko login par bhej deta hai
 function guard(role){
   const u=getUser();
   if(!u||u.role!==role){location.href='/index.html';return null;}
@@ -31,7 +30,6 @@ function toast(msg,bad){
   const t=$('toast');t.textContent=msg;t.className='show'+(bad?' bad':'');
   clearTimeout(toast.t);toast.t=setTimeout(function(){t.className='';},3500);
 }
-// Action chalao, error aaye to toast me dikhao
 async function run(fn,okMsg){
   try{const r=await fn();if(okMsg)toast(okMsg);return r;}
   catch(e){toast(e.message,true);}

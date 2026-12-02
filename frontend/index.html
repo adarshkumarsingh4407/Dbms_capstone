@@ -16,12 +16,12 @@
       <label>Password<input name="password" type="password" required></label>
       <button class="btn">Login</button>
     </form>
-    <p>Naya patient? <a id="showReg">Account banao</a></p>
+    <p>New patient? <a id="showReg">Create a Account</a></p>
     <p class="hint">Demo login: admin / admin123, doctor1 / doctor123, patient1 / patient123</p>
   </div>
 
   <div class="box" id="regBox" hidden>
-    <h2>Patient account banao</h2>
+    <h2>Patient Create a Account</h2>
     <form id="regForm">
       <label>Poora naam<input name="name" required></label>
       <div class="two">
@@ -37,9 +37,9 @@
         <label>Username<input name="username" required></label>
         <label>Password (6+)<input name="password" type="password" minlength="6" required></label>
       </div>
-      <button class="btn">Account banao</button>
+      <button class="btn">Create a Account</button>
     </form>
-    <p><a id="showLogin">Login par wapas jao</a></p>
+    <p><a id="showLogin">Back to Login</a></p>
   </div>
 </div>
 <div id="toast"></div>
@@ -62,7 +62,7 @@ $('loginForm').onsubmit=async function(e){
 };
 $('regForm').onsubmit=async function(e){
   e.preventDefault();
-  const r=await run(function(){return api('/auth/register','POST',form('regForm'));},'Account ban gaya, ab login karo');
+  const r=await run(function(){return api('/auth/register','POST',form('regForm'));},'Account created successfully, please login.');
   if(r)$('showLogin').click();
 };
 </script>

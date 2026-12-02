@@ -20,7 +20,7 @@ router.post('/login', h(async (req, res) => {
   res.json({ token: createSession(user), user });
 }));
 
-// Naya patient account
+// New patient account
 router.post('/register', h(async (req, res) => {
   const { name, gender, dob, phone, address, blood_group, username, password } = req.body;
   if (!name || !gender || !dob || !username || !password || password.length < 6)
