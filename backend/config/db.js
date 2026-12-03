@@ -8,6 +8,6 @@ module.exports = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
   allowPublicKeyRetrieval: true,
-  ssl: false,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
   dateStrings: true
 });
